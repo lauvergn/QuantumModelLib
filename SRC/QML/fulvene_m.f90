@@ -10,7 +10,6 @@ MODULE QML_fulvene_m
   TYPE, EXTENDS (QML_Empty_t) ::  QML_fulvene_t
 
    PRIVATE
-   integer :: i
    real(kind=Rkind), allocatable  :: omega(:)
    real(kind=Rkind)   :: E1,E2
 
@@ -83,9 +82,9 @@ MODULE QML_fulvene_m
     END IF
 
     QModel%QML_Empty_t = QModel_in
-    QModel%nsurf    = 2
-    QModel%ndim     = 30
-    QModel%pot_name = 'fulvene'
+    QModel%nsurf       = 2
+    QModel%ndim        = 30
+    QModel%pot_name    = 'fulvene'
     allocate(QModel%omega(QModel%ndim))
 
 

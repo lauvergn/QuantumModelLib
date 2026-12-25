@@ -50,7 +50,7 @@ PROGRAM TEST_Vibadia
 
   real(kind=Rkind)            :: dQ
   integer                     :: i,iq
-  integer,          parameter :: nq=100
+  integer,          parameter :: nq=1000
   real(kind=Rkind), parameter :: auTOcm_inv = 219474.631443_Rkind
 
   real (kind=Rkind), allocatable :: Qmin(:),Qmax(:)
@@ -59,7 +59,7 @@ PROGRAM TEST_Vibadia
 
 
   ! to plot the 2D potential
-  CALL Init_Model(QModel,pot_name='HBond')
+  CALL Init_Model(QModel,pot_name='HBond',option=2)
 
   grid_file = 'grid2D_Hbond'
   Qmin=[3._Rkind,-6.5_Rkind]
@@ -82,6 +82,7 @@ PROGRAM TEST_Vibadia
   QModel%QM%print_EigenVec_Grid  = .FALSE.
 
   dQ = TEN / real(nq,kind=Rkind)
+  dQ = FIVE / real(nq,kind=Rkind)
   DO iq=0,nq
     Qact = [4.0_Rkind+iq*dQ]
     CALL Eval_Pot(QModel,Qact,PotVal,NAC=NAC,Vec0=Vec0,nderiv=1)

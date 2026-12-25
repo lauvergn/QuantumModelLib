@@ -69,7 +69,7 @@ MODULE QML_Empty_m
     logical :: MassWeighted     = .FALSE. ! Cartesian with mass Weighted
     logical :: AbInitio         = .FALSE. ! To use abitio calculation (experimental)
     integer :: nb_ScalOp        = -1 ! number scalar operators including the potential
-                                    ! numbering: [0: potential, 1...: other operators]
+                                     ! numbering: [0: potential, 1...: other operators]
 
     logical :: ImagContrib      = .FALSE.
     logical :: Phase_Following  = .TRUE.
